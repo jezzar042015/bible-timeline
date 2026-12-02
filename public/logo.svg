@@ -1,9 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="96" fill="#0d6e7a"/>
-  <line x1="96" y1="300" x2="416" y2="300" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
-  <circle cx="148" cy="300" r="30" fill="#fff"/>
-  <circle cx="256" cy="300" r="30" fill="#fbead7"/>
-  <circle cx="364" cy="300" r="30" fill="#fff"/>
-  <line x1="256" y1="130" x2="256" y2="236" stroke="#fbead7" stroke-width="24" stroke-linecap="round"/>
-  <line x1="214" y1="168" x2="298" y2="168" stroke="#fbead7" stroke-width="24" stroke-linecap="round"/>
+  <path d="M256 146 C222 122 186 116 150 122 V226 C186 220 222 226 256 248 Z" fill="#fbead7"/>
+  <path d="M256 146 C290 122 326 116 362 122 V226 C326 220 290 226 256 248 Z" fill="#fbead7"/>
+  <path d="M256 146 V248" stroke="#0d6e7a" stroke-width="6"/>
+  <g stroke="#0d6e7a" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.55">
+    <path d="M172 150 C196 146 218 150 236 160"/>
+    <path d="M172 174 C196 170 218 174 236 184"/>
+    <path d="M172 198 C196 194 218 198 236 208"/>
+    <path d="M340 150 C316 146 294 150 276 160"/>
+    <path d="M340 174 C316 170 294 174 276 184"/>
+    <path d="M340 198 C316 194 294 198 276 208"/>
+  </g>
+  <line x1="96" y1="320" x2="416" y2="320" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="148" cy="320" r="30" fill="#fff"/>
+  <circle cx="256" cy="320" r="30" fill="#fbead7"/>
+  <circle cx="364" cy="320" r="30" fill="#fff"/>
 </svg>

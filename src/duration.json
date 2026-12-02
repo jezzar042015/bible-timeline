@@ -1,9 +1,15 @@
 [
  {
-  "title": "Josiah reigned as king of Judah",
-  "start": -659,
-  "end": -629,
-  "type": "King of Judah"
+  "title": "Hosea served as a prophet",
+  "start": -804,
+  "end": -745,
+  "type": "Prophet"
+ },
+ {
+  "title": "Isaiah served as a prophet",
+  "start": -778,
+  "end": -732,
+  "type": "Prophet"
  },
  {
   "title": "Jeremiah served as a prophet",
@@ -22,5 +28,361 @@
   "start": -606,
   "end": -536,
   "type": "Prophet"
+ },
+ {
+  "title": "Rehoboam reigned as king of Judah",
+  "start": -997,
+  "end": -980,
+  "type": "King of Judah",
+  "length": "17 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Abijah (Abijam) reigned as king of Judah",
+  "start": -980,
+  "end": -978,
+  "type": "King of Judah",
+  "length": "3 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Asa reigned as king of Judah",
+  "start": -978,
+  "end": -937,
+  "type": "King of Judah",
+  "length": "41 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jehoshaphat reigned as king of Judah",
+  "start": -937,
+  "end": -913,
+  "type": "King of Judah",
+  "length": "25 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jehoram reigned as king of Judah",
+  "start": -913,
+  "end": -906,
+  "type": "King of Judah",
+  "length": "8 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Ahaziah reigned as king of Judah",
+  "start": -906,
+  "end": -905,
+  "type": "King of Judah",
+  "length": "1 year",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Queen Athaliah ruled Judah",
+  "start": -905,
+  "end": -898,
+  "type": "King of Judah",
+  "length": "6 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jehoash reigned as king of Judah",
+  "start": -898,
+  "end": -858,
+  "type": "King of Judah",
+  "length": "40 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Amaziah reigned as king of Judah",
+  "start": -858,
+  "end": -829,
+  "type": "King of Judah",
+  "length": "29 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Uzziah (Azariah) reigned as king of Judah",
+  "start": -829,
+  "end": -777,
+  "type": "King of Judah",
+  "length": "52 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jotham reigned as king of Judah",
+  "start": -777,
+  "end": -762,
+  "type": "King of Judah",
+  "length": "16 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Ahaz reigned as king of Judah",
+  "start": -762,
+  "end": -746,
+  "type": "King of Judah",
+  "length": "16 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Hezekiah reigned as king of Judah",
+  "start": -746,
+  "end": -716,
+  "type": "King of Judah",
+  "length": "29 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Manasseh reigned as king of Judah",
+  "start": -716,
+  "end": -661,
+  "type": "King of Judah",
+  "length": "55 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”",
+  "text": "During Manasseh's reign\n- Manasseh promoted idolatry and introduced pagan worship practices into Judah.\n- He sacrificed his sons in the fire.\n- He shed very much innocent blood.\n- He was taken captive by Assyrian chiefs and brought to Babylon.\n- He humbled himself, prayed to Jehovah, and was eventually restored to Jerusalem.\n- After his restoration, he undertook religious reforms.\nBible references: 2 Chronicles 33:1-20."
+ },
+ {
+  "title": "Amon reigned as king of Judah",
+  "start": -661,
+  "end": -659,
+  "type": "King of Judah",
+  "length": "2 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Josiah reigned as king of Judah",
+  "start": -659,
+  "end": -628,
+  "type": "King of Judah",
+  "length": "31 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jehoahaz reigned as king of Judah",
+  "start": -628,
+  "end": -628,
+  "type": "King of Judah",
+  "length": "3 months",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jehoiakim reigned as king of Judah",
+  "start": -628,
+  "end": -618,
+  "type": "King of Judah",
+  "length": "11 years",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jehoiachin reigned as king of Judah",
+  "start": -618,
+  "end": -617,
+  "type": "King of Judah",
+  "length": "3 months, 10 days",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Zedekiah reigned as king of Judah",
+  "start": -617,
+  "end": -607,
+  "type": "King of Judah",
+  "length": "11 years",
+  "text": "In 607 B.C.E., Jerusalem and its temple are destroyed by the invading Babylonians under Nebuchadnezzar. Zedekiah, the last earthly king in the Davidic line, is dethroned.",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jeroboam reigned as king of Israel",
+  "start": -997,
+  "end": -976,
+  "type": "King of Israel",
+  "length": "22 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Nadab reigned as king of Israel",
+  "start": -976,
+  "end": -975,
+  "type": "King of Israel",
+  "length": "2 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Baasha reigned as king of Israel",
+  "start": -975,
+  "end": -952,
+  "type": "King of Israel",
+  "length": "24 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Elah reigned as king of Israel",
+  "start": -952,
+  "end": -951,
+  "type": "King of Israel",
+  "length": "2 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Zimri reigned as king of Israel",
+  "start": -951,
+  "end": -951,
+  "type": "King of Israel",
+  "length": "7 days",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Omri and Tibni ruled Israel as rival kings",
+  "start": -951,
+  "end": -947,
+  "type": "King of Israel",
+  "length": "4 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Omri (alone) reigned as king of Israel",
+  "start": -947,
+  "end": -940,
+  "type": "King of Israel",
+  "length": "8 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Ahab reigned as king of Israel",
+  "start": -940,
+  "end": -920,
+  "type": "King of Israel",
+  "length": "22 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Ahaziah reigned as king of Israel",
+  "start": -920,
+  "end": -917,
+  "type": "King of Israel",
+  "length": "2 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jehoram reigned as king of Israel",
+  "start": -917,
+  "end": -905,
+  "type": "King of Israel",
+  "length": "12 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jehu reigned as king of Israel",
+  "start": -905,
+  "end": -876,
+  "type": "King of Israel",
+  "length": "28 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jehoahaz reigned as king of Israel",
+  "start": -876,
+  "end": -862,
+  "type": "King of Israel",
+  "length": "14 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jehoahaz and Jehoash ruled Israel together",
+  "start": -862,
+  "end": -859,
+  "type": "King of Israel",
+  "length": "3 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jehoash (alone) reigned as king of Israel",
+  "start": -859,
+  "end": -844,
+  "type": "King of Israel",
+  "length": "16 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Jeroboam II reigned as king of Israel",
+  "start": -844,
+  "end": -803,
+  "type": "King of Israel",
+  "length": "41 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Zechariah reigned as king of Israel",
+  "start": -803,
+  "end": -791,
+  "type": "King of Israel",
+  "length": "6 months (recorded reign)",
+  "approx": true,
+  "text": "Zechariah began to reign in some sense, but evidently the kingship was not fully confirmed as his until c. 792. His recorded reign was only 6 months.",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Shallum reigned as king of Israel",
+  "start": -791,
+  "end": -791,
+  "type": "King of Israel",
+  "length": "1 month",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Menahem reigned as king of Israel",
+  "start": -791,
+  "end": -780,
+  "type": "King of Israel",
+  "length": "10 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Pekahiah reigned as king of Israel",
+  "start": -780,
+  "end": -778,
+  "type": "King of Israel",
+  "length": "2 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Pekah reigned as king of Israel",
+  "start": -778,
+  "end": -758,
+  "type": "King of Israel",
+  "length": "20 years",
+  "approx": true,
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
+ },
+ {
+  "title": "Hoshea reigned as king of Israel",
+  "start": -758,
+  "end": -740,
+  "type": "King of Israel",
+  "length": "9 years from c. 748",
+  "approx": true,
+  "text": "It seems that Hoshea’s rule became fully established or possibly received the backing of the Assyrian monarch Tiglath-pileser III in c. 748. In 740 B.C.E., Assyria conquers Samaria and subjugates Israel; the northern ten-tribe kingdom of Israel comes to its end.",
+  "sources": "nwt Appendix A6 “Chart: Prophets and Kings of Judah and of Israel”"
  }
 ]

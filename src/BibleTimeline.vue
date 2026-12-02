@@ -103,7 +103,7 @@
         <li>
           <img v-for="src in dur.images || []" :key="src" class="pic" :src="src" :alt="dur.title" draggable="false">
           <p class="dttl">{{ dur.title }}</p>
-          <p v-if="dur.text">{{ dur.text }}</p>
+          <p v-if="dur.text" class="dtext">{{ dur.text }}</p>
           <p v-if="dur.sources" class="src">Sources: {{ dur.sources }}</p>
         </li>
       </ol>
@@ -139,12 +139,14 @@
     start: number;
     end: number;
     type: string;
+    length?: string;   // stated length, e.g. "17 years" or "3 months"; otherwise "About N years" is worked out
+    approx?: boolean;  // dates are circa: shown with "c."
     text?: string;
     sources?: string;
     images?: string[];
   }
 
-  interface Duration extends DurationData {
+  interface Duration extends Omit<DurationData, 'length'> {
     id: number;
     c: number;
     cEnd: number;
@@ -209,9 +211,12 @@
     const era = d.year < 0 ? 'B.C.E.' : 'C.E.';
     return d.yearEnd ? Math.abs(d.year) + '–' + Math.abs(d.yearEnd) + ' ' + era : Math.abs(d.year) + ' ' + era;
   };
-  const spanLabel = (a: number, b: number): string => {
+  const spanLabel = (a: number, b: number, approx?: boolean): string => {
     const era = (y: number): string => (y < 0 ? 'B.C.E.' : 'C.E.');
-    return era(a) === era(b) ? Math.abs(a) + '–' + Math.abs(b) + ' ' + era(b) : Math.abs(a) + ' ' + era(a) + ' – ' + b + ' ' + era(b);
+    const c = approx ? 'c. ' : '';
+    if (a === b) return c + Math.abs(a) + ' ' + era(a);
+    return era(a) === era(b) ? c + Math.abs(a) + '–' + c + Math.abs(b) + ' ' + era(b)
+      : c + Math.abs(a) + ' ' + era(a) + ' – ' + c + b + ' ' + era(b);
   };
 
   const items: TimelineItem[] = (DATA as TimelineDate[]).map((d, i) => ({
@@ -223,22 +228,32 @@
   const TYPE_COLORS = 6;
   const typeNames = [...new Set((DURATIONS as DurationData[]).map((d) => d.type))];
   const types = typeNames.map((name, i) => ({ name, color: 'var(--t' + (i % TYPE_COLORS) + ')' }));
-  // Bars are packed into rows once, so a bar keeps its row at every zoom level.
-  const rowEnds: number[] = [];
-  const durations: Duration[] = (DURATIONS as DurationData[])
-    .map((d, i) => ({ d, i, c: cont(Math.min(d.start, d.end)), cEnd: cont(Math.max(d.start, d.end)) }))
-    .sort((p, q) => p.c - q.c || q.cEnd - p.cEnd)
-    .map(({ d, i, c, cEnd }) => {
-      let row = rowEnds.findIndex((end) => end < c);
-      if (row < 0) { row = rowEnds.length; rowEnds.push(cEnd); } else rowEnds[row] = cEnd;
+  // Bars are packed into rows once, so a bar keeps its row at every zoom level. Each type gets its
+  // own rows (prophets, then kings of Judah, ...), and a bar may start where the previous one ends.
+  const rowEnds: number[][] = typeNames.map(() => []);
+  const packed = (DURATIONS as DurationData[])
+    .map((d, i) => ({ d, i, t: typeNames.indexOf(d.type), c: cont(Math.min(d.start, d.end)), cEnd: cont(Math.max(d.start, d.end)) }))
+    .sort((p, q) => p.c - q.c || p.cEnd - q.cEnd)
+    .map((p) => {
+      const ends = rowEnds[p.t];
+      let row = ends.findIndex((end) => end <= p.c);
+      if (row < 0) { row = ends.length; ends.push(p.cEnd); } else ends[row] = p.cEnd;
+      return { ...p, row };
+    });
+  const rowStart = typeNames.map((_, t) => rowEnds.slice(0, t).reduce((n, ends) => n + ends.length, 0));
+  const durations: Duration[] = packed
+    .map(({ d, i, t, c, cEnd, row }) => {
+      const years = cEnd - c;
       return {
-        ...d, id: i, c, cEnd, row, label: spanLabel(Math.min(d.start, d.end), Math.max(d.start, d.end)),
-        length: cEnd - c, lengthText: 'About ' + (cEnd - c) + ((cEnd - c) === 1 ? ' year' : ' years'),
-        color: types[typeNames.indexOf(d.type)].color,
+        ...d, id: i, c, cEnd, row: rowStart[t] + row,
+        label: spanLabel(Math.min(d.start, d.end), Math.max(d.start, d.end), d.approx),
+        length: years,
+        lengthText: d.length || 'About ' + years + (years === 1 ? ' year' : ' years'),
+        color: types[t].color,
       };
     })
     .sort((p, q) => p.id - q.id);
-  const durRows = rowEnds.length;
+  const durRows = rowEnds.reduce((n, ends) => n + ends.length, 0);
 
   // Width of bar text in px, to decide how much of it fits. Matches the .dur span font.
   const textWidths = new Map<string, number>();
@@ -967,6 +982,8 @@
     font-weight: 500;
     line-height: 20px;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     color: var(--ink);
     pointer-events: none;
   }
@@ -1421,6 +1438,12 @@
   .plist .dttl
   {
     font-weight: 600;
+  }
+
+  /* keep line breaks written in duration.json, e.g. bullet lists */
+  .plist .dtext
+  {
+    white-space: pre-line;
   }
 
   .plist

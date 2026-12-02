@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "generate-pwa-assets": "pwa-assets-generator",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit"
   },
@@ -13,9 +14,11 @@
     "vue": "^3.4.27"
   },
   "devDependencies": {
+    "@vite-pwa/assets-generator": "^0.2.6",
     "@vitejs/plugin-vue": "^5.0.4",
-    "vite": "^5.2.11",
     "typescript": "^5.8.3",
+    "vite": "^5.2.11",
+    "vite-plugin-pwa": "^0.21.2",
     "vue-tsc": "^2.2.12"
   }
 }

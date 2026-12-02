@@ -1,0 +1,26 @@
+[
+ {
+  "title": "Josiah reigned as king of Judah",
+  "start": -659,
+  "end": -629,
+  "type": "King of Judah"
+ },
+ {
+  "title": "Jeremiah served as a prophet",
+  "start": -647,
+  "end": -580,
+  "type": "Prophet"
+ },
+ {
+  "title": "Ezekiel served as a prophet",
+  "start": -613,
+  "end": -591,
+  "type": "Prophet"
+ },
+ {
+  "title": "Daniel served as a prophet",
+  "start": -606,
+  "end": -536,
+  "type": "Prophet"
+ }
+]

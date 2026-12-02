@@ -24,6 +24,14 @@
       <div v-if="eraX !== null" class="era" :style="{ transform: 'translateX(' + eraX + 'px)' }">
         <span>B.C.E.</span><span>C.E.</span></div>
       <div class="axis" :style="{ top: axisY + 'px' }"></div>
+      <div v-if="trackH" class="track" :style="{ top: trackTop + 'px', height: trackH + 'px' }">
+        <span class="legend"><span v-for="t in types" :key="t.name" :style="{ '--c': t.color }">{{ t.name }}</span></span>
+      </div>
+      <button v-for="b in visDur" :key="'u' + b.d.id" type="button" class="dur" :class="{ sel: b.d.id === selDur }"
+        :style="b.style" :title="b.d.title + ' (' + b.d.label + ')'" @click="pickDur(b.d)">
+        <span v-if="b.textStyle" :style="b.textStyle">{{ b.d.title }}<i v-if="b.years">{{ b.d.label }}</i><i
+            v-if="b.len">{{ b.d.lengthText }}</i></span>
+      </button>
       <div v-for="r in vis.ranges" :key="'r' + r.id" class="rng" :style="r.style"></div>
       <div v-for="p in vis.placed" :key="'s' + p.id" class="stem" :class="{ key: p.it.importance === 3 }"
         :style="p.stemStyle"></div>
@@ -53,6 +61,7 @@
     </div>
 
     <div class="mini" ref="mini" aria-hidden="true" @pointerdown="miniDown">
+      <b v-for="m in miniDur" :key="'u' + m.id" :style="m.style"></b>
       <i v-for="m in miniTicks" :key="m.id" :class="{ key: m.key }" :style="{ left: m.pct + '%' }"></i>
       <div class="win" :style="miniWin"></div>
     </div>
@@ -80,12 +89,35 @@
           @click="step(1)">Later →</button>
       </div>
     </aside>
+
+    <aside v-else-if="dur" class="panel" aria-live="polite">
+      <div class="phead">
+        <div>
+          <h2>{{ dur.label }}</h2>
+          <span class="tag ty" :style="{ '--c': dur.color }">{{ dur.type }}</span>
+          <span class="len">{{ dur.lengthText }}</span>
+        </div>
+        <button id="dur-close" type="button" class="btn" aria-label="Close details" @click="selDur = null">×</button>
+      </div>
+      <ol class="plist one">
+        <li>
+          <img v-for="src in dur.images || []" :key="src" class="pic" :src="src" :alt="dur.title" draggable="false">
+          <p class="dttl">{{ dur.title }}</p>
+          <p v-if="dur.text">{{ dur.text }}</p>
+          <p v-if="dur.sources" class="src">Sources: {{ dur.sources }}</p>
+        </li>
+      </ol>
+      <div class="pfoot">
+        <button id="dur-zoom" type="button" class="btn wide" @click="focusDur(dur)">Zoom to fit</button>
+      </div>
+    </aside>
   </div>
 </template>
 
 <script lang="ts">
   import { ref, computed, onMounted, onBeforeUnmount, defineComponent } from 'vue';
   import DATA from './timeline.json';
+  import DURATIONS from './duration.json';
 
   interface TimelineEvent {
     text: string;
@@ -99,6 +131,28 @@
     yearEnd?: number;
     importance: 1 | 2 | 3;
     events: TimelineEvent[];
+  }
+
+  // A span of time (a prophet's service, a king's reign). Years as in timeline.json: negative = B.C.E.
+  interface DurationData {
+    title: string;
+    start: number;
+    end: number;
+    type: string;
+    text?: string;
+    sources?: string;
+    images?: string[];
+  }
+
+  interface Duration extends DurationData {
+    id: number;
+    c: number;
+    cEnd: number;
+    row: number;
+    label: string;
+    length: number;
+    lengthText: string;
+    color: string;
   }
 
   type TimelineMode = 'chip' | 'label' | 'card';
@@ -153,15 +207,56 @@
   const fmtCont = (v: number): string => { const r = Math.round(v); return r <= 0 ? (1 - r) + ' B.C.E.' : r + ' C.E.'; };
   const labelOf = (d: TimelineDate): string => {
     const era = d.year < 0 ? 'B.C.E.' : 'C.E.';
-    return d.yearEnd ? Math.abs(d.year) + 'â€“' + Math.abs(d.yearEnd) + ' ' + era : Math.abs(d.year) + ' ' + era;
+    return d.yearEnd ? Math.abs(d.year) + '–' + Math.abs(d.yearEnd) + ' ' + era : Math.abs(d.year) + ' ' + era;
+  };
+  const spanLabel = (a: number, b: number): string => {
+    const era = (y: number): string => (y < 0 ? 'B.C.E.' : 'C.E.');
+    return era(a) === era(b) ? Math.abs(a) + '–' + Math.abs(b) + ' ' + era(b) : Math.abs(a) + ' ' + era(a) + ' – ' + b + ' ' + era(b);
   };
 
   const items: TimelineItem[] = (DATA as TimelineDate[]).map((d, i) => ({
     ...d, id: i, c: cont(d.year), cEnd: d.yearEnd ? cont(d.yearEnd) : null, label: labelOf(d),
     thumb: d.events.find((event) => event.images?.length)?.images?.[0] ?? null,
   }));
-  const minC = items[0].c;
-  const maxC = items[items.length - 1].c;
+
+  // Each type gets a colour, in the order types first appear in duration.json.
+  const TYPE_COLORS = 6;
+  const typeNames = [...new Set((DURATIONS as DurationData[]).map((d) => d.type))];
+  const types = typeNames.map((name, i) => ({ name, color: 'var(--t' + (i % TYPE_COLORS) + ')' }));
+  // Bars are packed into rows once, so a bar keeps its row at every zoom level.
+  const rowEnds: number[] = [];
+  const durations: Duration[] = (DURATIONS as DurationData[])
+    .map((d, i) => ({ d, i, c: cont(Math.min(d.start, d.end)), cEnd: cont(Math.max(d.start, d.end)) }))
+    .sort((p, q) => p.c - q.c || q.cEnd - p.cEnd)
+    .map(({ d, i, c, cEnd }) => {
+      let row = rowEnds.findIndex((end) => end < c);
+      if (row < 0) { row = rowEnds.length; rowEnds.push(cEnd); } else rowEnds[row] = cEnd;
+      return {
+        ...d, id: i, c, cEnd, row, label: spanLabel(Math.min(d.start, d.end), Math.max(d.start, d.end)),
+        length: cEnd - c, lengthText: 'About ' + (cEnd - c) + ((cEnd - c) === 1 ? ' year' : ' years'),
+        color: types[typeNames.indexOf(d.type)].color,
+      };
+    })
+    .sort((p, q) => p.id - q.id);
+  const durRows = rowEnds.length;
+
+  // Width of bar text in px, to decide how much of it fits. Matches the .dur span font.
+  const textWidths = new Map<string, number>();
+  let measureCtx: CanvasRenderingContext2D | null = null;
+  function textWidth(text: string): number {
+    let w = textWidths.get(text);
+    if (w === undefined) {
+      measureCtx = measureCtx || document.createElement('canvas').getContext('2d');
+      if (!measureCtx) return text.length * 6.5;
+      measureCtx.font = '500 11.5px Inter, "Segoe UI", system-ui, sans-serif';
+      w = measureCtx.measureText(text).width;
+      textWidths.set(text, w);
+    }
+    return w;
+  }
+
+  const minC = Math.min(items[0].c, ...durations.map((d) => d.c));
+  const maxC = Math.max(items[items.length - 1].c, ...durations.map((d) => d.cEnd));
   const span = maxC - minC;
 
   // What a label looks like at each zoom level: [width, height] in px.
@@ -177,6 +272,9 @@
   const DETAIL_FROM = 8;     // from this: full entry text
   const MAX_ROWS = { chip: 3, label: 3, card: 3 }; // rows of labels on each side of the line
   const RULER = 26;    // year ruler at the bottom of the view
+  const BAR_H = 22;    // height of one duration bar
+  const BAR_GAP = 4;   // space between rows of duration bars
+  const TRACK_PAD = 18; // room above the bars for the type legend
   const STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000];
 
   function setup() {
@@ -187,6 +285,9 @@
     const scale = ref(0.15);   // px per year
     const left = ref(minC);    // year at the left edge of the view
     const selId = ref < number | null > (null);
+    const selDur = ref < number | null > (null);
+    const fontsReady = ref(0);
+    if (document.fonts) document.fonts.ready.then(() => { textWidths.clear(); fontsReady.value++; });
     const dragging = ref(false);
     let moved = false;
     let raf = 0;
@@ -196,7 +297,10 @@
     const mode = computed < TimelineMode > (() => (scale.value < TITLES_FROM ? 'chip' : scale.value < DETAIL_FROM ? 'label' : 'card'));
     const modeName = computed(() => ({ chip: 'Overview', label: 'Titles', card: 'Full detail' }[mode.value]));
     const size = computed(() => SIZES[mode.value][W.value < 560 ? 'narrow' : 'wide']);
-    const axisY = computed(() => Math.round((H.value - RULER) * 0.5));
+    // The duration track sits just above the ruler; the axis is centred in the space left over.
+    const trackH = durRows ? TRACK_PAD + durRows * (BAR_H + BAR_GAP) + 6 : 0;
+    const trackTop = computed(() => H.value - RULER - trackH);
+    const axisY = computed(() => Math.round(trackTop.value * 0.5));
 
     // Which dates get a label at this zoom level. Like map labels: the most important
     // dates claim space first; a date that would overlap another stays a dot.
@@ -206,7 +310,7 @@
       const rows = MAX_ROWS[mode.value];
       const minImportance = mode.value === 'chip' ? 2 : 1;
       const up = Math.min(rows, Math.max(1, Math.floor((axisY.value - 14) / (h + LANE_GAP))));
-      const down = Math.min(rows, Math.max(1, Math.floor((H.value - RULER - axisY.value - 18) / (h + LANE_GAP))));
+      const down = Math.min(rows, Math.max(1, Math.floor((trackTop.value - axisY.value - 18) / (h + LANE_GAP))));
       const lanes: { side: Side; lane: number; boxes: { a: number; b: number }[] }[] = [];
       for (let i = 0; i < Math.max(up, down); i++) {
         if (i < up) lanes.push({ side: 'a', lane: i, boxes: [] });
@@ -255,6 +359,31 @@
       return { placed, dots, ranges };
     });
 
+    // Duration bars in view. The text slides along so it stays readable when the bar starts off-screen.
+    const visDur = computed(() => {
+      const s = scale.value, l = left.value;
+      return durations.flatMap((d) => {
+        const x = (d.c - l) * s, xe = (d.cEnd - l) * s;
+        if (xe < 0 || x > W.value) return [];
+        const w = Math.max(4, xe - x);
+        // Show the years, then the length, only when the visible part of the bar has room for them.
+        void fontsReady.value; // re-measure once the web font has loaded
+        const room = Math.min(xe, W.value) - Math.max(x, 0) - 20 - textWidth(d.title);
+        const yearsW = 7 + textWidth(d.label), lenW = 7 + textWidth(d.lengthText);
+        const years = room >= yearsW;
+        const len = room >= (years ? yearsW : 0) + lenW;
+        return [{
+          d, years, len,
+          style: {
+            transform: 'translate(' + x + 'px,' + (trackTop.value + TRACK_PAD + d.row * (BAR_H + BAR_GAP)) + 'px)',
+            width: w + 'px', height: BAR_H + 'px', '--c': d.color,
+          },
+          // Too narrow to read: no text, the tooltip still names it.
+          textStyle: w < 40 ? null : { transform: 'translateX(' + Math.min(Math.max(0, -x), Math.max(0, w - 60)) + 'px)' },
+        }];
+      });
+    });
+
     const ticks = computed(() => {
       const s = scale.value, l = left.value, r = l + W.value / s;
       const step = STEPS.find((k) => k * s >= 84) || 2000;
@@ -288,7 +417,7 @@
       const prev = items.slice().reverse().find((it) => it.c < l) || null;
       return { prev, next };
     });
-    function jumpTo(it: TimelineItem): void { selId.value = it.id; centreOn(it, scale.value); }
+    function jumpTo(it: TimelineItem): void { selId.value = it.id; selDur.value = null; centreOn(it, scale.value); }
 
     const miniTicks = items.map((it) => ({ id: it.id, pct: 1 + ((it.c - minC) / span) * 98, key: it.importance === 3 }));
     const miniWin = computed(() => {
@@ -297,7 +426,16 @@
       return { left: 1 + a * 98 + '%', width: Math.max(0.6, (b - a) * 98) + '%' };
     });
 
+    const miniDur = durations.map((d) => ({
+      id: d.id,
+      style: {
+        left: 1 + ((d.c - minC) / span) * 98 + '%', width: Math.max(0.3, ((d.cEnd - d.c) / span) * 98) + '%',
+        top: 2 + d.row * 4 + 'px', background: d.color,
+      },
+    }));
+
     const sel = computed(() => (selId.value === null ? null : items[selId.value]));
+    const dur = computed(() => (selDur.value === null ? null : durations[selDur.value]));
 
     // ---- moving around ----
     const clampScale = (s: number): number => Math.min(maxScale, Math.max(minScale.value, s));
@@ -328,7 +466,12 @@
       animate ? glide(s, l) : (scale.value = s, left.value = l);
     }
     function centreOn(it: TimelineItem, s: number): void { glide(s, it.c - W.value / 2 / s); }
-    function pick(it: TimelineItem): void { if (!moved) selId.value = it.id; }
+    function pick(it: TimelineItem): void { if (!moved) { selId.value = it.id; selDur.value = null; } }
+    function pickDur(d: Duration): void { if (!moved) { selDur.value = d.id; selId.value = null; } }
+    function focusDur(d: Duration): void {
+      const s = clampScale((W.value - 120) / Math.max(1, d.cEnd - d.c));
+      glide(s, (d.c + d.cEnd) / 2 - W.value / 2 / s);
+    }
     function step(d: number): void {
       if (selId.value === null) return;
       const it = items[Math.min(items.length - 1, Math.max(0, selId.value + d))];
@@ -394,7 +537,7 @@
       }
     }
     function onDbl(e: MouseEvent): void {
-      if (e.target instanceof Element && e.target.closest('.card, .dot')) return;
+      if (e.target instanceof Element && e.target.closest('.card, .dot, .dur')) return;
       const element = view.value;
       if (!element) return;
       const box = element.getBoundingClientRect(), sx = e.clientX - box.left;
@@ -402,7 +545,7 @@
       glide(s, c - W.value / 2 / s);
     }
     function onKey(e: KeyboardEvent): void {
-      if (e.key === 'Escape') { selId.value = null; return; }
+      if (e.key === 'Escape') { selId.value = null; selDur.value = null; return; }
       if (e.target instanceof Element && e.target.closest('.panel')) return;
       const k = e.key;
       if (k === 'ArrowLeft' || k === 'ArrowRight') {
@@ -453,6 +596,7 @@
     return {
       view, mini, items, scale, minScale, maxScale, mode, modeName, axisY, vis, ticks, eraX, rangeText, countText,
       miniTicks, miniWin, sel, selId, dragging, jump, jumpTo,
+      types, trackH, trackTop, visDur, miniDur, dur, selDur, pickDur, focusDur,
       zoomBy, fit, pick, step, focusItem, onDown, onDbl, onKey, miniDown,
     };
   }
@@ -475,6 +619,13 @@
     --accent-soft: #dff0f2;
     --key: #b4530a;
     --key-soft: #fbead7;
+    /* duration types, assigned in order of first appearance */
+    --t0: #6a4fb3;
+    --t1: #2f7d32;
+    --t2: #b03a5b;
+    --t3: #1f6fb2;
+    --t4: #8a6500;
+    --t5: #4d5a6a;
     --shadow: 0 1px 2px rgba(23, 32, 51, .08), 0 4px 14px rgba(23, 32, 51, .06);
     --font-head: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
     --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -494,6 +645,12 @@
       --accent-soft: #143840;
       --key: #f2ad55;
       --key-soft: #40290f;
+      --t0: #a996ef;
+      --t1: #7cc47f;
+      --t2: #ef8aa6;
+      --t3: #7ab8ef;
+      --t4: #e0b04a;
+      --t5: #a3afbf;
       --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 14px rgba(0, 0, 0, .3);
       color-scheme: dark;
     }
@@ -511,6 +668,12 @@
     --accent-soft: #143840;
     --key: #f2ad55;
     --key-soft: #40290f;
+    --t0: #a996ef;
+    --t1: #7cc47f;
+    --t2: #ef8aa6;
+    --t3: #7ab8ef;
+    --t4: #e0b04a;
+    --t5: #a3afbf;
     --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 14px rgba(0, 0, 0, .3);
     color-scheme: dark;
   }
@@ -742,6 +905,95 @@
     border-radius: 2px;
     background: var(--accent);
     opacity: .7;
+  }
+
+  /* Duration track: a band above the year ruler with one bar per span of time. */
+  .track
+  {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--grid);
+    background: color-mix(in srgb, var(--bg) 45%, transparent);
+    pointer-events: none;
+  }
+
+  .legend
+  {
+    position: absolute;
+    top: 3px;
+    right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    gap: 12px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .legend span::before
+  {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 5px;
+    border-radius: 2px;
+    background: var(--c);
+  }
+
+  .dur
+  {
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    background: color-mix(in srgb, var(--c) 18%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--c) 45%, var(--surface));
+    border-left: 3px solid var(--c);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .dur span
+  {
+    display: block;
+    padding: 0 7px;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 20px;
+    white-space: nowrap;
+    color: var(--ink);
+    pointer-events: none;
+  }
+
+  .dur i
+  {
+    font-style: normal;
+    color: var(--muted);
+    margin-left: 7px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dur:hover
+  {
+    border-color: var(--c);
+  }
+
+  .dur.sel
+  {
+    border-color: var(--ink);
+    border-left-color: var(--c);
+  }
+
+  .dur:focus-visible
+  {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
   .stem
@@ -1062,6 +1314,14 @@
     opacity: .6;
   }
 
+  .mini b
+  {
+    position: absolute;
+    height: 3px;
+    border-radius: 2px;
+    opacity: .8;
+  }
+
   .mini i.key
   {
     height: 17px;
@@ -1143,6 +1403,24 @@
     background: var(--key-soft);
     padding: 2px 8px;
     border-radius: 999px;
+  }
+
+  .tag.ty
+  {
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 15%, var(--surface));
+  }
+
+  .len
+  {
+    margin-left: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .plist .dttl
+  {
+    font-weight: 600;
   }
 
   .plist

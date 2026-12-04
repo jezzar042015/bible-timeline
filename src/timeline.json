@@ -2685,7 +2685,10 @@
             {
                 "text": "About this year, many scholars believed that the discovered small manuscript fragment of John, commonly identified as P52 (Papyrus Rylands Greek 457) was penned.",
                 "sources": "w10 3/1 p. 9",
-                "title": "About this year, many scholars believed that the discovered small manuscript…"
+                "title": "About this year, many scholars believed that the discovered small manuscript…",
+                "images": [
+                    "img/105.jpg"
+                ]
             }
         ],
         "importance": 1
@@ -2696,7 +2699,10 @@
             {
                 "text": "Emperor Diocletian acted directly against the Bible. In an effort to stamp out Christianity, he ordered that all Christian Bibles should be burned.",
                 "sources": "gm chap. 2 p. 16 par. 8",
-                "title": "Emperor Diocletian acted directly against the Bible"
+                "title": "Emperor Diocletian acted directly against the Bible",
+                "images": [
+                    "img/104.jpg"
+                ]
             }
         ],
         "importance": 1
@@ -2706,7 +2712,24 @@
         "events": [
             {
                 "text": "Council of Nicaea was created and was presided by Roman Emperor Constantine.",
-                "title": "Council of Nicaea was created and was presided by Roman Emperor Constantine"
+                "title": "Council of Nicaea was created and was presided by Roman Emperor Constantine",
+                "images": [
+                    "img/103.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 383,
+        "events": [
+            {
+                "text": "Eusebius Hieronymus, better known as Jerome, started a revision of the Old Latin version of the Christian Scriptures in comparison with the Greek text; he began with the Gospels which later known as the Latin Vulgate.",
+                "sources": "it-2 “Versions” Latin “Vulgate.”",
+                "title": "Eusebius Hieronymus, better known as Jerome, started a revision of the Old Latin version of the Christian Scriptures in comparison with the Greek text",
+                "images": [
+                    "img/102.jpg"
+                ]
             }
         ],
         "importance": 1
@@ -2716,7 +2739,55 @@
         "events": [
             {
                 "text": "The Latin Vulgate was completed.",
-                "title": "The Latin Vulgate was completed"
+                "sources": "it-2 “Versions” Latin “Vulgate.”",
+                "title": "The Latin Vulgate was completed",
+                "images": [
+                    "img/101.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 1180,
+        "events": [
+            {
+                "text": "A religious group called Waldensians of southern France translated the Bible into the common language of the people. An outstanding member of this group, Peter Waldo, reportedly paid two priests to translate portions of the Bible into the vernacular. Its readers made real changes in their lives. Even one of their fiercest enemies acknowledged a striking contrast between their conduct and that of the people in general. ",
+                "sources": "g79 10/8 p. 10-11",
+                "title": "Waldensians of southern France translated the Bible into French",
+                "images": [
+                    "img/100.jpg"
+                ]
+            }
+        ],
+        "importance": 3
+    },
+    {
+        "year": 1382,
+        "events": [
+            {
+                "text": "John Wycliffe whetted the appetite of English-speaking people with a translation of the Bible from Latin. John Wycliffe and his associates finished the first complete Bible in English. But many of the common people could not read. So he organized a group of men called Lollards to go and read the Bible to the people.",
+                "sources": "g 12/11 p. 22; g79 10/8 p. 11",
+                "title": "John Wycliffe and his associates finished the first complete Bible in English.",
+                "images": [
+                    "img/98.jpg",
+                    "img/99.jpg"
+                ]
+            }
+        ],
+        "importance": 3
+    },
+    {
+        "year": 1509,
+        "events": [
+            {
+                "text": "Lefèvre d’Étaples​ published a comparative study of five different Latin versions of the Psalms, a including his own correction of the Vulgate. Unlike theologians of his time, he endeavored to find the “natural sense” of Bible passages. His method of interpreting the Scriptures had a strong influence on other Bible scholars and reformers. Born a Catholic, Lefèvre was convinced that a renewal of the church could be possible only if the Scriptures were properly taught to ordinary people.​",
+                "sources": "The Watchtower No. 6 2016 p. 11",
+                "title": "Lefèvre d’Étaples​ published a comparative study of five different Latin versions of the Psalms",
+                "images": [
+                    "img/79.jpg",
+                    "img/81.jpg"
+                ]
             }
         ],
         "importance": 1
@@ -2737,15 +2808,177 @@
         "importance": 2
     },
     {
+        "year": 1523,
+        "events": [
+            {
+                "text": "Lefèvre d’Étaples​ published his French translation translation of the Gospels in two pocket-size volumes. This small format​—which cost half the price of a standard edition—​made it easier for people with little means to obtain a copy of the Bible.",
+                "sources": "The Watchtower No. 6 2016 p. 11",
+                "title": "Lefèvre d’Étaples​ published his French translation translation of the Gospels in two pocket-size volumes",
+                "images": [
+                    "img/79.jpg",
+                    "img/80.jpg"
+                ]
+            }
+        ],
+        "importance": 2
+    },
+    {
+        "year": 1525,
+        "events": [
+            {
+                "text": "Bible scholar William Tyndale’s New Testament was produced. It was translated from the original Greek into English.",
+                "sources": "g 12/11 p. 22",
+                "title": "Bible scholar William Tyndale’s New Testament was produced. It was translated from the original Greek into English.",
+                "images": [
+                    "img/92.jpg",
+                    "img/93.jpg"
+                ]
+            }
+        ],
+        "importance": 3
+    },
+    {
         "year": 1530,
         "events": [
             {
                 "text": "The first rendering of God’s personal name in an English Bible appeared in William Tyndale’s translation of the Pentateuch. He used the form “Iehouah.”",
                 "sources": "nwt A4",
-                "title": "The first rendering of God’s personal name in an English Bible appeared in…"
+                "title": "William Tyndale's first rendering of God’s personal name in an English Bible",
+                "images": [
+                    "img/71.jpg"
+                ]
             }
         ],
         "importance": 1
+    },
+    {
+        "year": 1531,
+        "events": [
+            {
+                "text": "Huldrych Zwingli published a one-volume edition of the Bible in Switch. he led a group of scholars working from the original Hebrew and Greek, along with the Greek Septuagint and the Latin Vulgate. Their method was simple. They would read each verse from the original-language text, as well as from respected translations. Then they would discuss the verse’s meaning and write down their findings. ",
+                "sources": "mrt article 78",
+                "title": "Huldrych Zwingli published a one-volume edition of the Bible in Switch",
+                "images": [
+                    "img/76.jpg",
+                    "img/77.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 1534,
+        "events": [
+            {
+                "text": "Henry VIII broke relations with Rome. To strengthen his position as head of the Church of England, Henry VIII authorized a translation of the Bible into English. It is known as the Great Bible.",
+                "sources": "g 12/11 p. 22",
+                "title": "Henry VIII broke relations with Rome",
+                "images": [
+                    "img/95.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 1535,
+        "events": [
+            {
+                "text": "English translation of the Bible by Miles Coverdale was published. Coverdale used Tyndale’s rendition of the “New Testament” and of the “Old Testament” from Genesis through Chronicles. He translated other parts of the Scriptures from Latin and from Martin Luther’s Bible in German.",
+                "sources": " w13 2/15 5",
+                "title": "English translation of the Bible by Miles Coverdale was published.",
+                "images": [
+                    "img/97.jpg",
+                    "img/96.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 1539,
+        "events": [
+            {
+                "text": "The Great Bible, in English was printed. it was a large volume in heavy Gothic type. To strengthen his position as head of the Church of England, Henry VIII authorized a translation of the Bible into English.",
+                "sources": "g 12/11 p. 22",
+                "title": "The Great Bible, in English was printed. it was a large volume in heavy Gothic type.",
+                "images": [
+                    "img/94.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 1560,
+        "events": [
+            {
+                "text": "The Geneva Bible, the first English Bible in easy-to-read type, was produced, with chapters divided into verses. It was imported to England from continental Europe and quickly became popular.",
+                "sources": "g 12/11 p. 22",
+                "title": "The Geneva Bible was produced, the first English Bible in easy-to-read type",
+                "images": [
+                    "img/89.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 1568,
+        "events": [
+            {
+                "text": "Bishops’ Bible was published. It was a revision of the Great Bible, which was the first authorized English Bible. The Bishops’ Bible was intended to be read in churches and to replace the Great Bible. However, it was not widely accepted.",
+                "sources": "g 12/11 p. 23",
+                "title": "Bishops’ Bible was published",
+                "images": [
+                    "img/88.jpg",
+                    "img/91.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 1576,
+        "events": [
+            {
+                "text": "The Geneva Bible was also printed in England. Maps and marginal notes helped clarify its text. But some of its readers were irritated by its notes because these spoke against the papacy.",
+                "sources": "g 12/11 p. 22",
+                "title": "The Geneva Bible was also printed in England",
+                "images": [
+                    "img/90.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 1603,
+        "events": [
+            {
+                "text": "King James I, after ascending the English throne and endorsed the making of a fresh Bible translation. King James promoted the project. Eventually, 47 scholars in six separate groups across the country prepared sections of the text. Making use of the work of both Tyndale and Coverdale, these Bible scholars basically revised the Bishops’ Bible. However, they also drew from the Geneva Bible and the Roman Catholic Rheims New Testament of 1582.",
+                "sources": "g 12/11 p. 23",
+                "title": "King James I, after ascending the English throne",
+                "images": [
+                    "img/87.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 1611,
+        "events": [
+            {
+                "text": "On May 1611 King James Version was published.",
+                "sources": "g 12/11 p. 22",
+                "title": "On May 1611 King James Version was published.",
+                "images": [
+                    "img/86.jpg"
+                ]
+            }
+        ],
+        "importance": 3
     },
     {
         "year": 1612,
@@ -2753,7 +2986,10 @@
             {
                 "text": "The spelling of the divine name was modernized. Henry Ainsworth used the form “Iehovah” throughout his translation of the book of Psalms.",
                 "sources": "nwt A4",
-                "title": "The spelling of the divine name was modernized"
+                "title": "The spelling of the divine name was modernized",
+                "images": [
+                    "img/78.jpg"
+                ]
             }
         ],
         "importance": 1
@@ -2789,7 +3025,10 @@
             {
                 "text": "Bedell died because of very poor conditions when rebel soldiers imprisoned him. He never saw his work published.",
                 "sources": "The Watchtower September 2015 p. 11-12",
-                "title": "Bedell died and never saw his work published"
+                "title": "Bedell died and never saw his work published",
+                "images": [
+                    "img/69.jpg"
+                ]
             }
         ],
         "importance": 1
@@ -2809,12 +3048,85 @@
         "importance": 2
     },
     {
+        "year": 1824,
+        "events": [
+            {
+                "text": "A New Family Bible, and Improved Version, From Corrected Texts of the Originals, by Benjamin Boothroyd, Huddersfield, England. This translation uses “Jehovah” in the main text of some verses or in the footnotes and explanatory commentaries, both in the Hebrew Scriptures and in the Christian Greek Scriptures.",
+                "sources": "nwtsty C4 J80",
+                "title": "Publication of Benjamin Boothroyd's Bible",
+                "images": [
+                    "img/72.jpg"
+                ]
+            }
+        ],
+        "importance": 2
+    },
+    {
+        "year": 1842,
+        "events": [
+            {
+                "text": "Frederick Parker began publishing his first translation of the New Testament in several parts and editions. He used Kyrios but felt that New Testament manuscripts that use Kyʹri·os for both the Lord God and the Lord Jesus obscured the distinction between the two.",
+                "sources": "mrt article 42",
+                "title": "Frederick Parker began publishing his first translation of the New Testament in several parts and editions.",
+                "images": [
+                    "img/75.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 1859,
+        "events": [
+            {
+                "text": "Lancelot Shadwell published his translation of Matthew. Although he believed in the Trinity, he showed respect for God’s name, describing it as “the glorious name of JEHOVAH.” Shadwell may have learned about God’s name by seeing it in the Old Testament in the original Hebrew. He stated that those who had replaced God’s name with the term Kyʹri·os in the Greek translation of the Old Testament “were not honest translators.” Frederick Parker saw Shadwell’s 1859 translation of Matthew with its comments on Kyʹri·os, he became convinced that in certain contexts, Kyʹri·os “should be translated Jehovah.”",
+                "sources": "mrt article 42",
+                "title": "Lancelot Shadwell published his translation of Matthew",
+                "images": [
+                    "img/73.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 1861,
+        "events": [
+            {
+                "text": "Lancelot Shadwell published his combined version of Matthew and Mark. In his translation, The Gospels of Matthew, and of Mark, he used “Jehovah” 28 times in the main text and 465 times in the accompanying notes. But then his work came to an end. He died on January 11, 1861, at the age of 52.",
+                "sources": "mrt article 42",
+                "title": "Lancelot Shadwell published his combined version of Matthew and Mark",
+                "images": [
+                    "img/73.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
+        "year": 1863,
+        "events": [
+            {
+                "text": "Frederick Parker, influenced by Shadwell’s 1859 translation of Matthew, revised his entire translation of the New Testament to include “Jehovah” wherever he believed that the context or grammar of the Greek text indicated it. Parker’s one-volume 1863 edition of A Literal Translation of the New Testament contains God’s name 187 times in the main text. Unlike Shadwell, Parker rejected the teaching of the Trinity.",
+                "sources": "mrt article 42",
+                "title": "Frederick Parker revised his entire translation of the new Testament",
+                "images": [
+                    "img/74.jpg"
+                ]
+            }
+        ],
+        "importance": 1
+    },
+    {
         "year": 1901,
         "events": [
             {
                 "text": "The translators who produced the American Standard Version of the Bible used the form “Jehovah” where the divine name appeared in the Hebrew text.",
                 "sources": "nwt A4",
-                "title": "The translators who produced the American Standard Version of the Bible used…"
+                "title": "The translators who produced the American Standard Version of the Bible used…",
+                "images": [
+                    "img/82.jpg"
+                ]
             }
         ],
         "importance": 1
@@ -2825,7 +3137,10 @@
             {
                 "text": "Respected Bible scholar Joseph Bryant Rotherham, explaining why he used “Jehovah” instead of “Yahweh” in his work Studies in the Psalms, said that he wanted to employ a “form of the name more familiar (while perfectly acceptable) to the general Bible-reading public.”",
                 "sources": "nwt A4",
-                "title": "Respected Bible scholar Joseph Bryant Rotherham, explaining why he used…"
+                "title": "Respected Bible scholar Joseph Bryant Rotherham, explaining why he used…",
+                "images": [
+                    "img/83.jpg"
+                ]
             }
         ],
         "importance": 1
@@ -2836,7 +3151,10 @@
             {
                 "text": "Scholar A. F. Kirkpatrick said that “Modern grammarians argue that it ought to be read Yahveh or Yahaveh; but JEHOVAH seems firmly rooted in the English language, and the really important point is not the exact pronunciation, but the recognition that it is a Proper Name, not merely an appellative title like ‘Lord.’”",
                 "sources": "nwt A4",
-                "title": "Scholar A. F. Kirkpatrick said that “Modern grammarians argue that it ought…"
+                "title": "Scholar A. F. Kirkpatrick said that “Modern grammarians argue that it ought…",
+                "images": [
+                    "img/84.jpg"
+                ]
             }
         ],
         "importance": 1
@@ -2847,7 +3165,24 @@
             {
                 "text": "Dead Sea Scrolls were found. Some very ancient manuscript fragments were found in caves in the vicinity of the Dead Sea, including parts of books of the Hebrew Bible. A number of fragments dated to before the time of Christ.",
                 "sources": "gm chap. 2 p. 20 par. 14",
-                "title": "Dead Sea Scrolls were found"
+                "title": "Dead Sea Scrolls were found",
+                "images": [
+                    "img/70.jpg"
+                ]
+            }
+        ],
+        "importance": 3
+    },
+    {
+        "year": 1950,
+        "events": [
+            {
+                "text": "On August 2, 1950, Brother N. H. Knorr released the New World Translation of the Christian Greek Scriptures, the first installment of a modern-language Bible that restored God’s name to its rightful place in his Word.​",
+                "sources": "gm chap. 2 p. 20 par. 14",
+                "title": "The New World Translation of the Christian Greek Scriptures was released.",
+                "images": [
+                    "img/85.jpg"
+                ]
             }
         ],
         "importance": 3
